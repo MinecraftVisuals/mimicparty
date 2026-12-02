@@ -167,7 +167,7 @@ button{font:inherit;cursor:pointer}
 <button class="b so" id="bShop" style="left:88.186%;top:29.979%;width:10.419%;height:8.214%">Shop<span class="go" style="color:#7a2ab0">▶</span></button>
 <span style="right:1.2%;bottom:1.6%;font-size:calc(var(--p)*13);color:#9aa0b8;text-transform:none;letter-spacing:.04em;pointer-events:none;opacity:.9">v0.4</span>
 <button class="b cb2" id="bObj" style="left:1.116%;top:69.199%;width:8.930%;height:5.544%;font-size:calc(var(--p)*8)"><span class="ic"><span style="color:#ffc21a;font-size:calc(var(--p)*17)">★</span></span>Objectives</button>
-<button class="b cb2" data-t="Discord: coming soon" style="left:1.116%;top:78.234%;width:8.930%;height:5.544%;font-size:calc(var(--p)*8)"><span class="ic">💬</span>Discord</button>
+<button class="b cb2" id="bDiscord" style="left:1.116%;top:78.234%;width:8.930%;height:5.544%;font-size:calc(var(--p)*8)"><span class="ic">💬</span>Discord</button>
 <button class="b cb2" data-t="Mimic Party v0.4" style="left:1.116%;top:84.189%;width:8.930%;height:5.544%;font-size:calc(var(--p)*8)"><span class="ic"><span style="font-family:Arial;font-weight:900;color:#2a74e8;background:#fff;border-radius:50%;width:calc(var(--p)*16);height:calc(var(--p)*16);display:flex;align-items:center;justify-content:center;font-size:calc(var(--p)*12)">i</span></span>Info</button>
 </div></div>
 <div id="objm" class="hide"><div class="objc"><h3>Objectives</h3><p>The objective of Mimic Party is to earn the highest score by using your voice to imitate sound clips as accurately as possible.</p><button class="mb yel" id="objok">OK</button></div></div>
@@ -582,6 +582,8 @@ $("#bCopy").onclick=()=>{const inApp=!!(window.Capacitor&&Capacitor.isNativePlat
 $("#bStart").onclick=startGame;
 document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>toast(b.dataset.t));
 $("#bQuit").onclick=()=>{if(CapApp?.exitApp){CapApp.exitApp();return}window.close();setTimeout(()=>location.replace("about:blank"),150)};
+const DISCORD="https://discord.gg/xPdTSy8ESX";
+$("#bDiscord").onclick=()=>{const B=window.Capacitor?.Plugins?.Browser;if(B?.open)B.open({url:DISCORD});else window.open(DISCORD,"_blank","noopener")};
 $("#bObj").onclick=()=>$("#objm").classList.remove("hide");$("#objm").onclick=()=>$("#objm").classList.add("hide");
 $("#bHudQuit").onclick=leave;
 document.querySelectorAll(".micb").forEach(b=>b.onclick=()=>{vcMuted=!vcMuted;vcApply();toast(vcMuted?"Mic muted":"Mic on")});
